@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import Nav from "@/app/components/Nav";
 import Link from "next/link";
 import NewSessionForm from "./NewSessionForm";
+import DeleteButton from "@/app/components/DeleteButton";
 
 export default async function SessionsPage() {
   const { userId } = await verifySession();
@@ -21,20 +22,22 @@ export default async function SessionsPage() {
         <NewSessionForm />
         <div className="space-y-3">
           {sessions.map((s) => (
-            <Link key={s.id} href={`/sessions/${s.id}`}>
-              <div className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition flex justify-between items-center">
-                <div>
-                  <p className="font-medium">{s.topic}</p>
-                  <p className="text-sm text-gray-500">
-                    {s.duration} min &middot;{" "}
-                    {new Date(s.createdAt).toLocaleDateString()}
-                  </p>
-                </div>
-                <span className="text-sm text-blue-600">
-                  {s.notes.length} note{s.notes.length !== 1 ? "s" : ""}
-                </span>
-              </div>
-            </Link>
+            <div key={s.id} className="bg-white rounded-xl p-4 shadow-sm flex justify-between items-center gap-3">
+              <Link href={`/sessions/${s.id}`} className="flex-1 min-w-0 hover:opacity-80 transition">
+                <p className="font-medium">{s.topic}</p>
+                <p className="text-sm text-gray-500">
+                  {s.duration} min &middot;{" "}
+                  {new Date(s.createdAt).toLocaleDateString()}
+                </p>
+              </Link>
+              <span className="text-sm text-blue-600 shrink-0">
+                {s.notes.length} note{s.notes.length !== 1 ? "s" : ""}
+              </span>
+              <DeleteButton
+                endpoint={`/api/sessions/${s.id}`}
+                redirectTo="/sessions"
+              />
+            </div>
           ))}
           {sessions.length === 0 && (
             <p className="text-gray-500 text-sm">No sessions yet.</p>
