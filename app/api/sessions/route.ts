@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { verifySession } from "@/lib/dal";
 import { prisma } from "@/lib/prisma";
-import { calculateXP, updateStreak } from "@/lib/xp";
+import { updateStreak } from "@/lib/xp";
 import { parsePDF, parseDOCX } from "@/lib/parse";
 import path from "path";
 import os from "os";
@@ -30,8 +30,6 @@ export async function POST(request: NextRequest) {
     let newStreak = user.streak;
     if (streakChange === -1) newStreak = 1;
     else if (streakChange === 1) newStreak = user.streak + 1;
-
-    const xpGained = calculateXP(duration, newStreak);
 
     const session = await prisma.studySession.create({
       data: { userId, topic, duration },
@@ -62,13 +60,12 @@ export async function POST(request: NextRequest) {
     await prisma.user.update({
       where: { id: userId },
       data: {
-        xp: user.xp + xpGained,
         streak: newStreak,
         lastStudiedAt: streakChange !== 0 ? now : user.lastStudiedAt,
       },
     });
 
-    return Response.json({ id: session.id, xpGained });
+    return Response.json({ id: session.id });
   } catch (err) {
     console.error("POST /api/sessions error:", err);
     return Response.json({ error: "Internal server error" }, { status: 500 });

@@ -1,9 +1,3 @@
-export function calculateXP(durationMinutes: number, currentStreak: number): number {
-  const base = Math.floor(durationMinutes / 30) * 10;
-  const bonus = Math.min(currentStreak * 5, 50);
-  return base + bonus;
-}
-
 export function updateStreak(lastStudiedAt: Date | null, now: Date): number {
   if (!lastStudiedAt) return 1;
 

@@ -47,8 +47,7 @@ export default async function DashboardPage() {
       <main className="max-w-5xl mx-auto px-6 py-8 space-y-8">
         <h1 className="text-2xl font-bold">Dashboard</h1>
 
-        <div className="grid grid-cols-3 gap-4">
-          <StatCard label="XP" value={user?.xp ?? 0} />
+        <div className="grid grid-cols-2 gap-4">
           <StatCard label="Streak" value={`${user?.streak ?? 0} days`} />
           <StatCard label="Weekly Progress" value={`${goalPct}%`} sub={`${weeklyMinutes}/${goalMinutes} min`} />
         </div>
