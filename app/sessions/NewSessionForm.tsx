@@ -21,8 +21,14 @@ export default function NewSessionForm() {
       formRef.current?.reset();
       router.refresh();
     } else {
-      const data = await res.json();
-      setError(data.error ?? "Something went wrong");
+      let message = "Something went wrong";
+      try {
+        const data = await res.json();
+        message = data.error ?? message;
+      } catch {
+        // server returned no JSON body (e.g. unexpected 500)
+      }
+      setError(message);
     }
   }
 
